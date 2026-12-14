@@ -1,37 +1,50 @@
+
+# ==================================================
+#             ADVANCED PASSWORD GENERATOR
+# ==================================================
+
 import random
 import string
 
-print("=" * 50)
-print("       ADVANCED PASSWORD GENERATOR")
-print("=" * 50)
 
-
+# Function to display welcome message
 def welcome_message():
-    print("Welcome to Password Generator!")
-    print("Create your own strong random password.")
+
+    print("=" * 55)
+    print("             PASSWORD GENERATOR")
+    print("=" * 55)
+
+    print("Welcome to the Advanced Password Generator!")
+    print("Create strong and secure random passwords.")
+    print("-" * 55)
 
 
+# Function to get password length
 def get_password_length():
+
     while True:
+
         try:
+
             length = int(input("\nEnter password length (minimum 8): "))
 
             if length < 8:
-                print("Password must contain at least 8 characters.")
+                print("Password length must be at least 8 characters.")
 
             elif length > 128:
-                print("Maximum password length is 128.")
+                print("Maximum password length is 128 characters.")
 
             else:
                 return length
 
         except ValueError:
-            print("Invalid input! Enter numbers only.")
+            print("Invalid input! Please enter a whole number.")
 
 
+# Function to get character preferences
 def get_preferences():
 
-    print("\nChoose character types:")
+    print("\nChoose the characters for your password:")
 
     uppercase = input("Include uppercase letters? (yes/no): ").lower()
     lowercase = input("Include lowercase letters? (yes/no): ").lower()
@@ -41,6 +54,7 @@ def get_preferences():
     return uppercase, lowercase, numbers, symbols
 
 
+# Function to create character pool
 def create_character_pool(preferences):
 
     uppercase, lowercase, numbers, symbols = preferences
@@ -68,6 +82,7 @@ def create_character_pool(preferences):
     return character_pool, required_characters
 
 
+# Function to generate password
 def generate_password(length, character_pool, required_characters):
 
     if not character_pool:
@@ -90,6 +105,7 @@ def generate_password(length, character_pool, required_characters):
     return password
 
 
+# Function to check password strength
 def check_password_strength(password):
 
     score = 0
@@ -119,18 +135,21 @@ def check_password_strength(password):
         return "Strong"
 
 
+# Function to display password
 def display_password(password):
 
-    print("\n" + "=" * 50)
-    print("         GENERATED PASSWORD")
-    print("=" * 50)
+    print("\n" + "=" * 55)
+    print("              GENERATED PASSWORD")
+    print("=" * 55)
 
     print("Your Password:", password)
+
     print("Password Strength:", check_password_strength(password))
 
-    print("=" * 50)
+    print("=" * 55)
 
 
+# Main program
 def main():
 
     welcome_message()
@@ -144,11 +163,15 @@ def main():
         character_pool, required_characters = create_character_pool(preferences)
 
         if not character_pool:
-            print("Error! Select at least one character type.")
+
+            print("\nError! Select at least one character type.")
+
             continue
 
         if len(required_characters) > length:
-            print("Selected character types exceed password length.")
+
+            print("\nSelected character types exceed password length.")
+
             continue
 
         password = generate_password(
@@ -164,10 +187,13 @@ def main():
         ).strip().lower()
 
         if choice != "yes":
+
             print("\nThank you for using Password Generator!")
             print("Keep your passwords safe!")
             break
 
 
+# Starting point of the program
 if __name__ == "__main__":
-    main())
+
+    main()
