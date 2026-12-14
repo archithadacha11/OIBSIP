@@ -1,0 +1,43 @@
+# Basic Weather App
+
+## Project Description
+The Basic Weather App is a Python application that provides current weather information for a user-specified city.
+
+## Objective
+The main objective of this project is to retrieve and display real-time weather information using a weather API.
+
+## Technologies Used
+- Python
+- Requests Module
+- JSON
+- OpenWeatherMap API
+
+## Features
+- Allows users to enter a city name.
+- Fetches weather information using a weather API.
+- Displays the current temperature.
+- Displays humidity.
+- Shows the weather condition.
+- Displays wind speed.
+- Handles errors such as invalid city names and network issues.
+
+## How to Run
+1. Install Python on your computer.
+2. Install the required requests module:
+
+   `pip install requests`
+
+3. Download or clone this project.
+4. Open the project folder in VS Code.
+5. Run the following command:
+
+   `python weather_app.py`
+
+6. Enter a city name.
+7. View the current weather information.
+
+## Expected Output
+The application displays weather details such as temperature, humidity, weather description, and wind speed for the entered city.
+
+## Conclusion
+This project helps users understand how to work with APIs, retrieve JSON data, handle errors, and develop practical applications using Python.
